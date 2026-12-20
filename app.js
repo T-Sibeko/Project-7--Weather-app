@@ -23,6 +23,8 @@ async function loadWeather(city) {const message = document.getElementById("searc
         renderWeeklyForecast(result.weather);
         renderHourlyForecast(result.weather);
 
+        await loadActivities(result.location.latitude,result.location.longitude,result.weather);
+
         message.textContent = ""; } catch (error) {message.textContent = error.message;} finally {
 
         searchButton.disabled = false;
@@ -205,3 +207,91 @@ document.getElementById("nearby-events").textContent = "Events could not be load
             "Unable to load nearby places. Please try again later";
 
     }
+
+    document.getElementById("use-my-location").addEventListener("click", function() {
+
+ const message = document.getElementById( "activities-message");
+
+if (!navigator.geolocation) { message.textContent = "Your browser does not support location services.";
+ return;
+
+}
+
+
+message.textContent = "Getting your location...";
+
+
+ navigator.geolocation.getCurrentPosition( async function(position) {
+
+    const latitude = position.coords.latitude;
+    const longitude = position.coords.longitude;
+
+
+     try { message.textContent = "Getting weather for your location...";
+
+
+    const weather = await getWeather( latitude, longitude );
+
+
+        const location = { name: "Your current location", country: "" };
+
+            currentWeatherData = { location, weather };
+
+
+renderCurrentWeather(location, weather);
+renderWeeklyForecast(weather);
+renderHourlyForecast(weather);
+
+
+document.getElementById( "activity-location-name" ).textContent = "Your current location";
+
+
+    await loadActivities( latitude, longitude,weather);} catch (error) {
+
+    message.textContent = error.message;
+
+                }
+
+            },
+
+
+function(error) { if (error.code === error.PERMISSION_DENIED) {
+
+    message.textContent = "Location permission was denied. Search for a city instead.";
+
+        } else { message.textContent = "Unable to retrieve your location."; }
+
+            },
+
+            {enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 300000
+            }
+
+        );
+
+    }
+);
+
+
+
+/*Refresh activities */
+
+document.getElementById("refresh-activities").addEventListener("click", function() {
+
+    if (!currentActivityLocation) { document.getElementById("activities-message").textContent = "Search for a city first or use your location.";
+
+            return;
+
+        }
+
+
+        loadActivities(
+            currentActivityLocation.latitude,
+            currentActivityLocation.longitude,
+            currentActivityLocation.weather
+        );
+
+    }
+
+);
