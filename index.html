@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atmosphere | Weather & Discovery</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+<!--fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    
+       </head>
+
+<body class="weather-background">
+
+    
+    <div class="background-overlay">
+
+    </div>
+
+<!-- Top nav -->
+<header class="navbar">
+
+    <a href="#" class="logo" data-page="weather">Atmosphere<span>.</span></a>
+
+        <nav class="nav-links">
+
+            <button class="nav-link active" data-page="weather">Weather</button>
+            <button class="nav-link" data-page="wonders">Wonders of the World</button>
+            <button class="nav-link" data-page="activities">Activities </button>
+
+
+
+
+        </nav>
+
+        <div class="nav-right"><span id="current-date"></span>
+        </div>
+
+    
+    </header>
+
+
+
+    <main class="screen-container">
+
+    <!-- Weather display-->
+
+    <section class="screen active" id="weather">
+
+        <div class="weather-page">
+
+<!-- Search -->
+    <div class="search-section">
+
+        <p class="eyebrow">YOUR WEATHER COMPANION</p>
+
+            <h1>Discover the weather<br>around you.</h1>
+
+             <p class="subtitle">Explore current conditions and what's coming next.</p>
+
+<form id="search-form" class="search-bar"><span class="search-icon">⌕</span>
+
+    <input type="text" id="city-input" placeholder="Search for a city..." autocomplete="off" required>
+
+    <button type="submit">Search</button>
+
+</form>
+                
+
+<p id="search-message" class="message"></p>
+
+</div>
+
+
+<!--Weather section -->
+    <section class="current-weather">
+
+    <div class="location-details">
+
+    <p class="eyebrow">CURRENT LOCATION</p>
+
+        <h2 id="city-name">Johannesburg</h2>
+
+        <p id="country-name">South Africa</p>
+        <p id="weather-date"></p>
+
+    </div>
+
+
+        <div class="main-weather">
+
+            <div class="temperature-info">
+
+                <div class="temperature"><span id="temperature">--</span>
+                        <span class="degree">°C</span>
+
+</div>
+
+    <p id="weather-description">Loading weather...</p>
+
+            <p id="feels-like">Feels like --</p>
+
+    </div>
+
+        <div class="weather-icon" id="weather-icon">☀️</div>
+
+     </div>
+
+</section>
+
+
+    <!-- Weather info -->
+        <section class="weather-details">
+
+        <article class="weather-card"><span class="card-icon">💧</span>
+                        <p>Humidity</p>
+                        <h3 id="humidity">--%</h3>
+                    </article>
+
+
+    <article class="weather-card"><span class="card-icon">💨</span>
+
+        <p>Wind Speed
+
+        </p>
+
+        <h3 id="wind-speed">-- km/h</h3>
+</article>
+
+
+            <article class="weather-card">
+                    <span class="card-icon">🌧️</span>
+                    <p>Precipitation</p>
+                        <h3 id="precipitation">-- mm</h3>
+
+                    </article>
+
+
+<article class="weather-card">
+
+        <span class="card-icon">☁️</span>
+
+            <p>Cloud Cover</p>
+<h3 id="cloud-cover">--%</h3>
+
+</article>
+
+</section>
+
+
+<section class="forecast-section">
+
+    <div class="section-heading"><div>
+        <p class="eyebrow">WHAT'S COMING
+
+        </p>
+
+            <h2>Hourly Forecast</h2>
+
+</div>
+
+
+</div>
+
+    <div class="hourly-forecast" id="hourly-forecast">
+
+        <p>Loading hourly forecast...</p>
+
+ </div>
+ </section>
+
+
+<section class="forecast-section">
+
+     <div class="section-heading">
+
+    <div>
+    <p class="eyebrow">PLAN AHEAD</p>
+
+    <h2>7-Day Forecast</h2>
+
+    </div>
+
+</div>
+
+<div class="weekly-forecast" id="weekly-forecast">
+
+    <p>Loading weekly forecast...</p>
+
+</div>
+
+</section>
+
+    <footer class="weather-footer">Weather data provided by Open-Meteo.</footer>
+</div>
+</section>
+
+
+<!--World of Wonders SCREEN -->
+
+    <section class="screen" id="wonders">
+
+    <div class="future-page">
+
+    <p class="eyebrow">EXPLORE THE EXTRAORDINARY</p>
+
+    <h1>Wonders of the World.</h1>
+
+        <p>Discover remarkable places, breathtaking landscapes and extraordinary destinations around the world.</p>
+
+        <div class="coming-soon">
+            <span>✦</span>
+                <h2>Something wonderful is coming.</h2>
+                    <p>This section will be developed next.</p>
+                
+        </div>
+
+        </div>
+
+        </section>
+
+
+<!-- Activities info -->
+
+ <section class="screen" id="activities">
+
+    <div class="future-page">
+
+        <p class="eyebrow">MAKE THE MOST OF YOUR DAY</p>
+
+            <h1>Discover Activities.</h1>
+
+                <p>Find experiences, outdoor adventures and activities suited to your destination and weather.</p>
+
+    <div class="coming-soon"> <span>✦</span>
+        <h2>Your next adventure starts here.</h2>
+            <p>This section will be developed next.</p>
+
+    </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
