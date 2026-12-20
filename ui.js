@@ -175,37 +175,46 @@ function renderHourlyForecast(weather) {
 
 function renderWeeklyForecast(weather) {const daily = weather.daily;
 
-    const container = document.getElementById("weekly-forecast");
+     const container = document.getElementById("weekly-forecast");
 
     container.replaceChildren();
+
     daily.time.forEach((date, index) => {const condition = getWeatherCondition(daily.weather_code[index]);
 
         const day = new Date(`${date}T12:00:00`);
-        const dayName = index === 0 ? "Today"
-            : new Intl.DateTimeFormat("en-ZA", { weekday: "long" }).format(day);
-        const max = Math.round(daily.temperature_2m_max[index]
-        );
 
-        const min = Math.round(daily.temperature_2m_min[index]);
+        const dayName = index === 0 ? "Today" : new Intl.DateTimeFormat("en-ZA", { weekday: "long"}).format(day);
+
+    const max = Math.round( daily.temperature_2m_max[index] );
+
+        const min = Math.round(daily.temperature_2m_min[index] );
+
         const rain = daily.precipitation_probability_max[index];
+
         const card = document.createElement("article");
+
         card.className = "day-card";
+
         const name = document.createElement("h3");
+
         name.textContent = dayName;
+
         const icon = document.createElement("span");
         icon.className = "day-icon";
         icon.textContent = condition.icon;
 
         const temperature = document.createElement("p");
         temperature.textContent = `${max}° / ${min}°`;
-        card.append(name, icon, temperature, chance);
+
         const chance = document.createElement("p");
         chance.className = "rain-chance";
         chance.textContent = `${rain}% rain`;
+
+        card.append(name, icon, temperature, chance);
+
         container.appendChild(card);
 
     }
-)
-;
+);
 
 }
