@@ -82,5 +82,58 @@ document.getElementById("current-date").textContent =new Intl.DateTimeFormat("en
         year: "numeric"}).format(new Date());
 
 
+
+/* Cards effects */
+
+document.addEventListener("click", function(event) {
+
+    const card = event.target.closest(
+        ".hour-card, .day-card"
+    );
+
+    if (!card) {
+        return;
+    }
+
+    const background = card.dataset.weatherBackground;
+
+    if (background) {
+
+        setWeatherBackground(background, card);
+
+    }
+
+});
+
+
+/* Keywords accessibility */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key !== "Enter" && event.key !== " ") {
+        return;
+    }
+
+    const card = event.target.closest(
+        ".hour-card, .day-card"
+    );
+
+    if (!card) {
+        return;
+    }
+
+    event.preventDefault();
+
+    setWeatherBackground(
+        card.dataset.weatherBackground,
+        card
+    );
+
+});
+
+
+
+
+
 /*Default weather*/
 loadWeather("Johannesburg");
