@@ -59,7 +59,8 @@ async function getWeather(latitude, longitude) {
         hourly: [
             "temperature_2m",
             "precipitation_probability",
-            "weather_code"
+            "weather_code",
+            "is_day"
         ].join(","),
 
         daily: [

@@ -71,6 +71,33 @@ function getWeatherCondition(code, isDay = true) {
 }
 
 
+function setWeatherBackground(background, selectedCard = null) {document.body.classList.remove(
+        "clear-day",
+        "clear-night",
+        "cloudy",
+        "rainy",
+        "stormy",
+        "snowy"
+    );
+
+    document.body.classList.add(background);
+
+    
+    document.querySelectorAll(".hour-card, .day-card")
+        .forEach(card => {card.classList.remove("selected");
+        }
+    );
+
+    /* Highlight the card when clicked*/
+    if (selectedCard) {selectedCard.classList.add("selected");
+    }
+}
+
+
+
+
+
+
 /*weather display*/
 
 function renderCurrentWeather(location, weather) {const current = weather.current;
@@ -149,12 +176,14 @@ function renderHourlyForecast(weather) {
 
         const temperature = Math.round(hourly.temperature_2m[index]);
         const rainChance = hourly.precipitation_probability[index];
-        const condition = getWeatherCondition(hourly.weather_code[index]);
+        const condition = getWeatherCondition(hourly.weather_code[index],Boolean(hourly.is_day[index]));
         const time = new Date(item.time);
         const hourLabel = new Intl.DateTimeFormat("en-ZA",{hour: "2-digit", minute: "2-digit"}).format(time);
 
         const card = document.createElement("article");
         card.className = "hour-card";
+        card.dataset.weatherBackground = condition.background;
+        card.tabIndex = 0;
         const timeText = document.createElement("p");
         timeText.textContent = hourLabel;
         const icon = document.createElement("span");
@@ -194,6 +223,9 @@ function renderWeeklyForecast(weather) {const daily = weather.daily;
         const card = document.createElement("article");
 
         card.className = "day-card";
+
+        card.dataset.weatherBackground = condition.background;
+        card.tabIndex = 0;
 
         const name = document.createElement("h3");
 
