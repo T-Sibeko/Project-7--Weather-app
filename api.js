@@ -234,3 +234,34 @@ if (!image) return null;
 
 }
 
+/*quicket API*/
+async function getQuicketEvents() {
+    const apiKey = "d37f3d9fefb18e2fa33e79a814438529";
+
+    const url = new URL("https://api.quicket.co.za/api/events");
+
+    url.searchParams.set("pageSize", "50");
+    url.searchParams.set("page", "1");
+    url.searchParams.set("api_key", apiKey);
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error(`Quicket API error: ${response.status}`);
+    }
+
+    return await response.json();
+}
+
+async function testQuicketConnection() {
+    try {
+        const data = await getQuicketEvents();
+
+        console.log("Quicket response:", data);
+    } catch (error) {
+        console.error("Quicket connection failed:", error);
+    }
+}
+
+testQuicketConnection();
+
