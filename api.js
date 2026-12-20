@@ -60,14 +60,17 @@ async function getWeather(latitude, longitude) {
             "temperature_2m",
             "precipitation_probability",
             "weather_code",
-            "is_day"
+            "is_day",
+            "uv_index"
         ].join(","),
 
         daily: [
             "weather_code",
             "temperature_2m_max",
             "temperature_2m_min",
-            "precipitation_probability_max"
+            "precipitation_probability_max",
+            "uv_index_max",
+            "wind_speed_10m_max"
         ].join(","),
 
         forecast_days: 7,
@@ -108,3 +111,126 @@ async function getCityWeather(city) {
     };
 
 }
+
+/*GEOAPIFY for search for places */
+
+async function getNearbyPlaces(latitude, longitude, radiusKm) {const apiKey = window.APP_CONFIG?.GEOAPIFY_API_KEY;
+
+    if (!apiKey || apiKey.includes("PASTE_YOUR")) { throw new Error("Please add your Geoapify API key."
+
+        );
+    }
+
+const categories = [
+        "leisure.park",
+        "natural",
+        "tourism.attraction",
+        "tourism.museum",
+        "catering.restaurant",
+        "catering.cafe",
+        "commercial.shopping_mall",
+        "entertainment"
+    ].join(",");
+
+    const params = new URLSearchParams({
+
+        categories: categories,
+        filter: `circle:${longitude},${latitude},${radiusKm * 1000}`,
+        bias: `proximity:${longitude},${latitude}`,
+        limit: "50",
+        lang: "en",
+
+apiKey: apiKey
+
+});
+
+const response = await fetch(`https://api.geoapify.com/v2/places?${params}`
+);
+
+if (!response.ok) {throw new Error("Unable to retrieve nearby places."); }
+
+const data = await response.json();
+
+return data.features.map(feature => feature.properties);
+
+}
+
+
+/* TICKETMASTER - events */
+
+async function getNearbyEvents(latitude, longitude) {
+
+const apiKey = window.APP_CONFIG?.TICKETMASTER_API_KEY;
+
+    if (!apiKey) { return [];
+    }
+
+    const params = new URLSearchParams({
+
+        apikey: apiKey,
+        countryCode: "ZA",
+        latlong: `${latitude},${longitude}`,
+        radius: "50",
+        unit: "km",
+        sort: "date,asc",
+        size: "20"
+
+    });
+
+    const response = await fetch(`https://app.ticketmaster.com/discovery/v2/events.json?${params}`);
+
+    if (!response.ok) { throw new Error("Unable to retrieve events.");
+    }
+
+    const data = await response.json();
+    return data._embedded?.events || [];
+
+}
+
+
+/*WIKIMEDIA for images of place */
+
+async function getPlaceImage(placeName) {
+
+    if (!placeName) return null;
+
+    const params = new URLSearchParams({
+
+        action: "query",
+        generator: "search",
+        gsrsearch: `${placeName} filetype:bitmap`,
+        gsrnamespace: "6",
+        gsrlimit: "1",
+        prop: "imageinfo",
+        iiprop: "url|extmetadata",
+        iiurlwidth: "600",
+        format: "json",
+        origin: "*"
+
+    });
+
+    try { const response = await fetch( `https://commons.wikimedia.org/w/api.php?${params}`);
+
+        if (!response.ok) return null;
+
+        const data = await response.json();
+        const pages = Object.values(data.query?.pages || {});
+        const image = pages[0]?.imageinfo?.[0];
+
+if (!image) return null;
+
+     return {
+            url: image.thumburl || image.url,
+            page: image.descriptionurl,
+            license: image.extmetadata?.LicenseShortName?.value || "",
+            credit: image.extmetadata?.Artist?.value || ""
+        };
+
+    } catch (error) {console.error("Image search failed:", error);
+
+        return null;
+
+    }
+
+}
+

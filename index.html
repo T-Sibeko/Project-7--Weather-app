@@ -227,31 +227,161 @@
 
 
 <!-- Activities info -->
+<section class="screen" id="activities">
 
- <section class="screen" id="activities">
+    <div class="activities-page">
+    <div class="activities-heading">
 
-    <div class="future-page">
+    <p class="eyebrow">EXPLORE YOUR SURROUNDINGS</p>
 
-        <p class="eyebrow">MAKE THE MOST OF YOUR DAY</p>
+        <h1>Discover Activities.</h1>
 
-            <h1>Discover Activities.</h1>
+            <p>Find things to do based on your location and the weather.</p>
 
-                <p>Find experiences, outdoor adventures and activities suited to your destination and weather.</p>
+ </div>
 
-    <div class="coming-soon"> <span>✦</span>
-        <h2>Your next adventure starts here.</h2>
-            <p>This section will be developed next.</p>
 
-    </div>
+<!-- Location -->
 
-            </div>
+    <div class="activity-location-bar">
+
+     <div>
+        <h2 id="activity-location-name">Johannesburg</h2>
+
+            <p id="activity-location-description">Discover what's happening around you.</p>
+</div>
+
+    <button type="button" id="use-my-location">📍 Use my location</button>
+
+</div>
+
+
+ <!-- Location search -->
+
+     <div class="activity-filters">
+
+     <label for="activity-radius"> Search radius </label>
+      <select id="activity-radius">
+
+                <option value="5">5 km</option>
+                <option value="10" selected>10 km</option>
+                <option value="20">20 km</option>
+                <option value="50">50 km</option>
+
+</select>
+
+<button type="button" id="refresh-activities"> Find activities</button>
+
+</div>
+
+
+<p id="activities-message" class="message" aria-live="polite"></p>
+
+
+<!-- Weather safety -->
+
+<section class="activity-section">
+
+<div class="activity-section-heading">
+
+    <p class="eyebrow">BE PREPARED</p>
+
+        <h2>Weather and safety</h2>
+
+             <p>Recommendations based on the current weather conditions. </p>
+
+</div>
+
+<div id="weather-advice" class="weather-advice-grid">
+
+    <p>Loading weather advice...</p>
+
+</div>
+ </section>
+
+
+<!-- Recommended activities -->
+
+    <section class="activity-section">
+
+            <div class="activity-section-heading">
+
+                <p class="eyebrow">MAKE THE MOST OF YOUR DAY</p>
+
+                <h2>Recommended activities</h2>
+
+                <p id="activity-weather-summary"> Finding activities suitable for your weather.</p>
+
+ </div>
+
+ <div id="recommended-activities" class="recommended-activities">
+
+    <p>Loading recommendations...</p>
+
+</div>
+
+</section>
+
+
+ <!-- Nearby places -->
+
+ <section class="activity-section">
+
+    <div class="activity-section-heading">
+     <p class="eyebrow">EXPLORE NEARBY</p>
+
+<h2>Places around you</h2>
+
+ </div>
+
+<div id="nearby-places" class="nearby-places">
+
+    <p>Nearby places will appear here.</p>
+
+</div>
+
+ <p class="map-attribution"> Places data powered by Geoapify.
+        </p>
 
         </section>
+
+
+ <!-- Events -->
+
+<section class="activity-section">
+
+     <div class="activity-section-heading">
+
+        <p class="eyebrow">WHAT'S HAPPENING</p>
+
+<h2>Events near you</h2>
+
+        <p> Discover upcoming concerts, festivals and entertainment.
+        </p>
+
+</div>
+
+<div id="nearby-events" class="nearby-events">
+
+    <p>Events will appear here when available.</p>
+
+</div>
+
+</section>
+
+</div>
+
+</section>
+
+ 
+
+
+
 
     </main>
 
 
-
+<script src="config.js"></script>
 <script src="api.js"></script>
 <script src="ui.js"></script>
 <script src="app.js"></script>

@@ -137,3 +137,71 @@ document.addEventListener("keydown", function(event) {
 
 /*Default weather*/
 loadWeather("Johannesburg");
+
+
+let currentActivityLocation = null;
+
+
+async function loadActivities(latitude, longitude, weather) { const message = document.getElementById("activities-message");
+
+    const locationName = document.getElementById( "activity-location-name" );
+
+    const description = document.getElementById( "activity-location-description" );
+
+
+currentActivityLocation = { latitude, longitude, weather };
+
+
+message.textContent = "Finding activities near you...";
+
+locationName.textContent = "Finding nearby places";
+
+
+
+ renderWeatherAdvice(weather);
+
+
+const current = weather.current;
+
+    const condition = getWeatherCondition(current.weather_code, Boolean(current.is_day) );
+
+
+ document.getElementById( "activity-weather-summary").textContent =
+        `${condition.description}, ${Math.round(current.temperature_2m)}°C. ` + "Recommendations are matched to these conditions.";
+
+
+    try { const radius = Number(document.getElementById("activity-radius").value);
+
+
+ const places = await getNearbyPlaces( latitude, longitude, radius);
+
+
+locationName.textContent = document.getElementById("city-name").textContent;
+
+
+        description.textContent =`Showing places within ${radius} km.`;
+
+
+        await renderRecommendedActivities(places, weather);
+
+        await renderNearbyPlaces(places, weather);
+
+
+    
+try { const events = await getNearbyEvents(
+        latitude,
+                longitude
+            );
+
+            renderNearbyEvents(events);} catch (eventError) { console.error("Events error:", eventError);
+
+document.getElementById("nearby-events").textContent = "Events could not be loaded at this time.";
+}
+
+ message.textContent = `${places.length} nearby places found.`;
+ } catch (error) { console.error(error);
+        message.textContent = error.message;
+        document.getElementById("nearby-places").textContent =
+            "Unable to load nearby places. Please try again later";
+
+    }
