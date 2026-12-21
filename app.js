@@ -185,7 +185,7 @@ async function loadActivities(latitude, longitude, weather) {
 
         
 
-        document.getElementById("nearby-events").textContent = "Events will be available once the Quicket connection is configured.";
+        document.getElementById("nearby-events").textContent = "COMING SOON: Feature to be lauched in next update";
 
         message.textContent = `${places.length} nearby places found.`;
 

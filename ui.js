@@ -508,7 +508,7 @@ return { label: "Good for outdoors",
 
 
     if (category === "food") { return {label: "Good option",
-            reason: "Restaurants and cafés offer a flexible option.",
+            reason: "Flexible options based on your desire.",
             status: "good"
         };
 
