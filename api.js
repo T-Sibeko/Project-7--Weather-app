@@ -114,18 +114,24 @@ async function getCityWeather(city) {
 
 /*GEOAPIFY for search for places */
 
-async function getNearbyPlaces(latitude, longitude, radiusKm) {const apiKey = window.APP_CONFIG?.GEOAPIFY_API_KEY;
+async function getNearbyPlaces(latitude, longitude, radiusKm) {
+    const apiKey = window.APP_CONFIG?.GEOAPIFY_API_KEY;
 
-    if (!apiKey || apiKey.includes("PASTE_YOUR")) { throw new Error("Please add your Geoapify API key."
+    if (!apiKey || apiKey.includes("PASTE_YOUR")) {
+        throw new Error("Geoapify API key is missing. Check config.js.");}
 
-        );
+    if (
+        !Number.isFinite(Number(latitude)) ||!Number.isFinite(Number(longitude)) ||!Number.isFinite(Number(radiusKm))) {
+        throw new Error("Invalid location or search radius.");
     }
 
-const categories = [
+    const categories = [
         "leisure.park",
+        "leisure.playground",
         "natural",
         "tourism.attraction",
         "tourism.museum",
+        "tourism.gallery",
         "catering.restaurant",
         "catering.cafe",
         "commercial.shopping_mall",
@@ -133,27 +139,37 @@ const categories = [
     ].join(",");
 
     const params = new URLSearchParams({
-
         categories: categories,
-        filter: `circle:${longitude},${latitude},${radiusKm * 1000}`,
+        filter: `circle:${longitude},${latitude},${Number(radiusKm) * 1000}`,
         bias: `proximity:${longitude},${latitude}`,
         limit: "50",
         lang: "en",
+        apiKey: apiKey
+    });
 
-apiKey: apiKey
+    const url = `https://api.geoapify.com/v2/places?${params}`;
 
-});
+    const response = await fetch(url);
 
-const response = await fetch(`https://api.geoapify.com/v2/places?${params}`
-);
+    if (!response.ok) {
+        const errorDetails = await response.text();
+        console.error("Geoapify response:", errorDetails);
 
-if (!response.ok) {throw new Error("Unable to retrieve nearby places."); }
+        throw new Error(
+            `Nearby places search failed. Geoapify returned ${response.status}.`
+        );
+    }
 
-const data = await response.json();
+    const data = await response.json();
 
-return data.features.map(feature => feature.properties);
+    console.log("Geoapify places returned:", data.features?.length || 0);
+    console.log("Geoapify response data:", data);
 
+    return (data.features || []).map(feature => feature.properties);
 }
+
+
+
 
 
 
