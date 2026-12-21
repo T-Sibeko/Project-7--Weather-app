@@ -294,3 +294,26 @@ document.getElementById("activity-radius").addEventListener("change", function (
     );
 
 });
+
+
+/* link service worker */
+
+if ("serviceWorker" in navigator) {window.addEventListener("load", async () => {
+
+        try {const registration =await navigator.serviceWorker.register("./service-worker.js"
+                );
+
+            console.log("Atmosphere service worker registered:",
+                registration.scope
+            );
+
+        } catch (error) {
+
+            console.error("Service worker registration failed:",error
+            );
+
+        }
+
+    });
+
+}
