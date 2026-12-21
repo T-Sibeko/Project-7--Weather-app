@@ -140,158 +140,157 @@ document.addEventListener("keydown", function(event) {
 /*Default weather*/
 loadWeather("Johannesburg");
 
-
 let currentActivityLocation = null;
 
 
-async function loadActivities(latitude, longitude, weather) { const message = document.getElementById("activities-message");
+/* Load nearby activities */
 
-    const locationName = document.getElementById( "activity-location-name" );
+async function loadActivities(latitude, longitude, weather) {
 
-    const description = document.getElementById( "activity-location-description" );
+    const message = document.getElementById("activities-message");
+    const locationName = document.getElementById("activity-location-name");
+    const description = document.getElementById("activity-location-description");
 
+    currentActivityLocation = { latitude, longitude, weather };
 
-currentActivityLocation = { latitude, longitude, weather };
+    message.textContent = "Finding activities near you...";
+    locationName.textContent = "Finding nearby places";
 
+    renderWeatherAdvice(weather);
 
-message.textContent = "Finding activities near you...";
+    const current = weather.current;
+    const condition = getWeatherCondition(
+        current.weather_code,
+        Boolean(current.is_day)
+    );
 
-locationName.textContent = "Finding nearby places";
+    document.getElementById("activity-weather-summary").textContent =
+        `${condition.description}, ${Math.round(current.temperature_2m)}°C. Recommendations are matched to these conditions.`;
 
+    try {
 
+        const radius = Number(
+            document.getElementById("activity-radius").value
+        );
 
- renderWeatherAdvice(weather);
+        const places = await getNearbyPlaces(latitude, longitude, radius);
 
+        locationName.textContent =
+            document.getElementById("city-name").textContent;
 
-const current = weather.current;
-
-    const condition = getWeatherCondition(current.weather_code, Boolean(current.is_day) );
-
-
- document.getElementById( "activity-weather-summary").textContent =
-        `${condition.description}, ${Math.round(current.temperature_2m)}°C. ` + "Recommendations are matched to these conditions.";
-
-
-    try { const radius = Number(document.getElementById("activity-radius").value);
-
-
- const places = await getNearbyPlaces( latitude, longitude, radius);
-
-
-locationName.textContent = document.getElementById("city-name").textContent;
-
-
-        description.textContent =`Showing places within ${radius} km.`;
-
+        description.textContent = `Showing places within ${radius} km.`;
 
         await renderRecommendedActivities(places, weather);
-
         await renderNearbyPlaces(places, weather);
 
+        
 
-    
-try { const events = await getNearbyEvents(
-        latitude,
-                longitude
-            );
+        document.getElementById("nearby-events").textContent = "Events will be available once the Quicket connection is configured.";
 
-            renderNearbyEvents(events);} catch (eventError) { console.error("Events error:", eventError);
+        message.textContent = `${places.length} nearby places found.`;
 
-document.getElementById("nearby-events").textContent = "Events could not be loaded at this time.";
-}
+    } catch (error) {
 
- message.textContent = `${places.length} nearby places found.`;
- } catch (error) { console.error(error);
+        console.error("Activities error:", error);
         message.textContent = error.message;
+
         document.getElementById("nearby-places").textContent =
-            "Unable to load nearby places. Please try again later";
+            "Unable to load nearby places. Please try again later.";
 
     }
-
-    document.getElementById("use-my-location").addEventListener("click", function() {
-
- const message = document.getElementById( "activities-message");
-
-if (!navigator.geolocation) { message.textContent = "Your browser does not support location services.";
- return;
-
 }
 
 
-message.textContent = "Getting your location...";
+/* Use current location */
 
+document.getElementById("use-my-location").addEventListener("click", function () {
 
- navigator.geolocation.getCurrentPosition( async function(position) {
+    const message = document.getElementById("activities-message");
 
-    const latitude = position.coords.latitude;
-    const longitude = position.coords.longitude;
+    if (!navigator.geolocation) {
+        message.textContent = "Your browser does not support location services.";
+        return;
+    }
 
+    message.textContent = "Getting your location...";
 
-     try { message.textContent = "Getting weather for your location...";
+    navigator.geolocation.getCurrentPosition(
+        async function (position) {
 
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
 
-    const weather = await getWeather( latitude, longitude );
+            try {
 
+                message.textContent = "Getting weather for your location...";
 
-        const location = { name: "Your current location", country: "" };
+                const weather = await getWeather(latitude, longitude);
 
-            currentWeatherData = { location, weather };
+                const location = {
+                    name: "Your current location",
+                    country: ""
+                };
 
+                currentWeatherData = { location, weather };
 
-renderCurrentWeather(location, weather);
-renderWeeklyForecast(weather);
-renderHourlyForecast(weather);
+                renderCurrentWeather(location, weather);
+                renderWeeklyForecast(weather);
+                renderHourlyForecast(weather);
 
+                await loadActivities(latitude, longitude, weather);
 
-document.getElementById( "activity-location-name" ).textContent = "Your current location";
+            } catch (error) {
+                message.textContent = error.message;
+            }
+},
 
+        function (error) {
 
-    await loadActivities( latitude, longitude,weather);} catch (error) {
-
-    message.textContent = error.message;
-
-                }
-
-            },
-
-
-function(error) { if (error.code === error.PERMISSION_DENIED) {
-
-    message.textContent = "Location permission was denied. Search for a city instead.";
-
-        } else { message.textContent = "Unable to retrieve your location."; }
-
-            },
-
-            {enableHighAccuracy: true,
-                timeout: 10000,
-                maximumAge: 300000
+            if (error.code === error.PERMISSION_DENIED) {
+                message.textContent = "Location permission was denied. Search for a city instead.";
+            } else {
+                message.textContent = "Unable to retrieve your location.";
             }
 
-        );
+        },
 
-    }
-);
-
-
-
-/*Refresh activities */
-
-document.getElementById("refresh-activities").addEventListener("click", function() {
-
-    if (!currentActivityLocation) { document.getElementById("activities-message").textContent = "Search for a city first or use your location.";
-
-            return;
-
+{ enableHighAccuracy: true,
+            timeout: 10000,
+            maximumAge: 300000
         }
+    );
+
+}
+);
 
 
-        loadActivities(
-            currentActivityLocation.latitude,
-            currentActivityLocation.longitude,
-            currentActivityLocation.weather
-        );
+/* Refresh activities */
 
+document.getElementById("refresh-activities").addEventListener("click", function () {
+
+    if (!currentActivityLocation) {
+        document.getElementById("activities-message").textContent = "Search for a city first or use your location.";
+        return;
     }
 
+    loadActivities(
+        currentActivityLocation.latitude,
+        currentActivityLocation.longitude,
+        currentActivityLocation.weather
+    );
+
+}
 );
+
+
+
+document.getElementById("activity-radius").addEventListener("change", function () {
+
+    if (!currentActivityLocation) return;
+
+    loadActivities(currentActivityLocation.latitude,
+        currentActivityLocation.longitude,
+        currentActivityLocation.weather
+    );
+
+});

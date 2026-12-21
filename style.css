@@ -1093,3 +1093,129 @@ body.snowy {
 
 }
 
+
+#wonders .future-page {width: min(1150px, 92%);
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 55px 0 80px;
+}
+
+#wonders .future-page > p:not(.eyebrow) {
+    max-width: 700px;
+    line-height: 1.8;
+}
+
+.climate-discoveries {
+    margin-top: 45px;
+}
+
+.discovery-intro {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    margin-bottom: 25px;
+    padding: 28px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+}
+
+.discovery-intro h2 {
+    font-size: clamp(1.5rem, 3vw, 2.3rem);
+    margin: 10px 0;
+}
+
+.discovery-intro > p:last-child {
+    color: var(--secondary);
+    line-height: 1.8;
+    max-width: 700px;
+}
+
+.discovery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.discovery-card {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.discovery-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+.discovery-image {
+    min-height: 145px;
+    place-items: center;
+    display: grid;
+    place-items: center;
+    font-size: 3.5rem;
+}
+
+.el-nino-image {
+    background: linear-gradient(135deg, #075985, #38bdf8);
+}
+
+.climate-change-image {background: linear-gradient(135deg, #14532d, #65a30d);
+}
+
+.atmosphere-image {
+    background: linear-gradient(135deg, #1e3a8a, #60a5fa);
+}
+
+.biodiversity-image {
+    background: linear-gradient(135deg, #166534, #84cc16);
+}
+
+.research-image {background: linear-gradient(135deg, #4338ca, #818cf8);
+}
+
+.discovery-content {
+    padding: 23px;
+}
+
+.discovery-content h3 {
+    font-size: 1.3rem;
+    margin: 8px 0 12px;
+}
+
+.discovery-content > p:not(.eyebrow) {
+    color: var(--secondary);
+    line-height: 1.7;
+    min-height: 80px;
+}
+
+.discovery-content a {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.discovery-content a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 650px) {
+
+    .discovery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .discovery-image {
+        min-height: 120px;
+    }
+
+    .discovery-content > p:not(.eyebrow) {
+        min-height: auto;
+    }
+
+}
+
+

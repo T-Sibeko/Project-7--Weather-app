@@ -266,9 +266,25 @@ function getUVLevel(uv) {
 
 
 function buildWeatherAdvice(weather) {const current = weather.current;
+    
+const uv = weather.daily.uv_index_max[0] || 0;
+const currentTime = new Date(weather.current.time).getTime();
 
-    const uv = weather.daily.uv_index_max[0] || 0;
-    const rainChance = weather.hourly.precipitation_probability[0] || 0;
+const hourlyIndex = weather.hourly.time.reduce((closestIndex, time, index) => {
+    const closestDifference = Math.abs( new Date(weather.hourly.time[closestIndex]).getTime() - currentTime
+    );
+
+ const currentDifference = Math.abs( new Date(time).getTime() - currentTime
+    );
+
+    return currentDifference < closestDifference ? index : closestIndex;
+
+}, 0);
+
+const rainChance = weather.hourly.precipitation_probability[hourlyIndex] || 0;
+
+
+
     const temperature = current.apparent_temperature;
     const wind = current.wind_speed_10m;
     const code = current.weather_code;
@@ -422,7 +438,23 @@ function getActivitySuitability(category, weather) {
     const wind = current.wind_speed_10m;
     const code = current.weather_code;
 
-    const rainChance =weather.hourly.precipitation_probability[0] || 0;
+    const currentTime = new Date(weather.current.time).getTime();
+
+const hourlyIndex = weather.hourly.time.reduce((closestIndex, time, index) => {
+
+    const closestDifference = Math.abs(new Date(weather.hourly.time[closestIndex]).getTime() - currentTime
+    );
+
+    const currentDifference = Math.abs( new Date(time).getTime() - currentTime
+    );
+
+    return currentDifference < closestDifference ? index : closestIndex;
+
+}, 0);
+
+const rainChance = weather.hourly.precipitation_probability[hourlyIndex] || 0;
+
+
 
 
     const isStorm = [95, 96, 99].includes(code);
