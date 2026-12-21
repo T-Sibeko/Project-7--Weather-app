@@ -361,21 +361,42 @@
 
  <!-- Location search -->
 
-     <div class="activity-filters">
+     <form id="activity-search-form" class="activity-search-form">
 
-     <label for="activity-radius"> Search radius </label>
-      <select id="activity-radius">
+    <label for="activity-city-input">Search for a place</label>
 
-                <option value="5">5 km</option>
-                <option value="10" selected>10 km</option>
-                <option value="20">20 km</option>
-                <option value="50">50 km</option>
+    <div class="activity-search-controls">
 
-</select>
+        <input
+            type="text"
+            id="activity-city-input"
+            placeholder="Enter a city, suburb or town..."
+            autocomplete="off"
+            required>
 
-<button type="button" id="refresh-activities"> Find activities</button>
+        <button type="submit" id="search-activity-location">Search place</button>
+
+    </div>
+
+</form>
+
+<div class="activity-filters">
+
+    <label for="activity-radius">Search radius</label>
+
+    <select id="activity-radius">
+        <option value="5">5 km</option>
+        <option value="10" selected>10 km</option>
+        <option value="20">20 km</option>
+        <option value="50">50 km</option>
+    </select>
+
+    <button type="button" id="refresh-activities">
+        Find activities
+    </button>
 
 </div>
+
 
 
 <p id="activities-message" class="message" aria-live="polite"></p>

@@ -114,62 +114,52 @@ async function getCityWeather(city) {
 
 /*GEOAPIFY for search for places */
 
-async function getNearbyPlaces(latitude, longitude, radiusKm) {
-    const apiKey = window.APP_CONFIG?.GEOAPIFY_API_KEY;
+async function getNearbyPlaces(latitude, longitude, radiusKm) {const apiKey = window.APP_CONFIG?.GEOAPIFY_API_KEY;
 
     if (!apiKey || apiKey.includes("PASTE_YOUR")) {
-        throw new Error("Geoapify API key is missing. Check config.js.");}
-
-    if (
-        !Number.isFinite(Number(latitude)) ||!Number.isFinite(Number(longitude)) ||!Number.isFinite(Number(radiusKm))) {
-        throw new Error("Invalid location or search radius.");
+        throw new Error("Geoapify API key is missing. Check config.js.");
     }
 
     const categories = [
-        "leisure.park",
-        "leisure.playground",
+        "leisure",
         "natural",
-        "tourism.attraction",
-        "tourism.museum",
-        "tourism.gallery",
-        "catering.restaurant",
-        "catering.cafe",
-        "commercial.shopping_mall",
-        "entertainment"
+        "tourism",
+        "entertainment",
+        "catering",
+        "commercial"
     ].join(",");
 
     const params = new URLSearchParams({
         categories: categories,
-        filter: `circle:${longitude},${latitude},${Number(radiusKm) * 1000}`,
+        filter: `circle:${longitude},${latitude},${radiusKm * 1000}`,
         bias: `proximity:${longitude},${latitude}`,
         limit: "50",
         lang: "en",
         apiKey: apiKey
     });
 
-    const url = `https://api.geoapify.com/v2/places?${params}`;
+    const response = await fetch(
+        `https://api.geoapify.com/v2/places?${params}`
+    );
 
-    const response = await fetch(url);
-
+    /*error handling*/
     if (!response.ok) {
+
         const errorDetails = await response.text();
-        console.error("Geoapify response:", errorDetails);
+
+        console.error("Geoapify error:", errorDetails);
 
         throw new Error(
-            `Nearby places search failed. Geoapify returned ${response.status}.`
+            `Nearby places search failed (${response.status}). Check the browser console.`
         );
     }
 
     const data = await response.json();
 
-    console.log("Geoapify places returned:", data.features?.length || 0);
-    console.log("Geoapify response data:", data);
+    console.log("Nearby places found:", data.features?.length || 0);
 
     return (data.features || []).map(feature => feature.properties);
 }
-
-
-
 
 
 

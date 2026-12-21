@@ -1219,3 +1219,63 @@ body.snowy {
 }
 
 
+.activity-search-form {
+    background: var(--glass);
+    margin: 20px 0;
+    padding: 20px;
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    backdrop-filter: blur(15px);
+}
+
+.activity-search-form label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+
+
+#activity-city-input {
+    background: rgba(255,255,255,0.9);
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: #17212c;
+    font: inherit;
+}
+
+#search-activity-location {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+
+    background: white;
+    cursor: pointer;
+    color: #17212c;
+    font: inherit;
+    font-weight: 700;
+}
+
+.activity-search-controls {
+    display: flex;
+    gap: 12px;
+}
+
+#search-activity-location:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+@media (max-width: 600px) {
+
+    .activity-search-controls {
+        flex-direction: column;
+    }
+
+    #search-activity-location {width: 100%;
+    }
+
+}

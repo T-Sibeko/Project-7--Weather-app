@@ -264,6 +264,58 @@ document.getElementById("use-my-location").addEventListener("click", function ()
 );
 
 
+
+/* Search by provided location*/
+
+const activitySearchForm = document.getElementById("activity-search-form"
+);
+
+activitySearchForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const input = document.getElementById("activity-city-input");
+    const button = document.getElementById("search-activity-location");
+    const placeName = input.value.trim();
+
+    const message = document.getElementById("activities-message");
+
+    if (!placeName) {message.textContent = "Please enter a city or suburb.";
+        return;
+    }
+
+    button.disabled = true;
+    message.textContent = `Searching for ${placeName}...`;
+
+    try {const result = await getCityWeather(placeName);
+
+    
+        currentWeatherData = result;
+
+        renderCurrentWeather(result.location, result.weather);
+        renderWeeklyForecast(result.weather);
+        renderHourlyForecast(result.weather);
+
+    
+        await loadActivities(
+            result.location.latitude,
+            result.location.longitude,
+            result.weather
+        );
+
+    } catch (error) {console.error("Activity location search error:", error);
+
+        message.textContent = error.message || "Unable to find that location.";
+
+    } finally {button.disabled = false;
+
+    }
+
+}
+);
+
+
+
 /* Refresh activities */
 
 document.getElementById("refresh-activities").addEventListener("click", function () {
